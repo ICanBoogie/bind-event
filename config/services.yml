@@ -11,6 +11,10 @@ services:
   ICanBoogie\EventCollection:
     public: true
 
+  # The provider is resolved from the container by `Application`, it must be public.
+  ICanBoogie\Binding\Event\EventServerTimingProvider:
+    public: true
+
   # Console
 
   console.command.events.list:

@@ -8,7 +8,7 @@
 
 ### New features
 
-None
+- Added `EventServerTimingProvider`, registered by the package through its `app` config fragment, which adds the `event` metric to the `Server-Timing` header when the feature is enabled by `icanboogie/icanboogie`.
 
 ### Deprecated Features
 

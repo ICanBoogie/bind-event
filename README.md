@@ -103,8 +103,8 @@ return fn(ConfigBuilder $config) => $config
 
 ## Attaching listeners using the `#[Listener]` attribute
 
-Call `enable_discovery()` and mark methods with the `ICanBoogie\Event\Listener` attribute. The attribute is
-provided by [icanboogie/event][] (`event/lib/Event/Listener.php`), and found using
+Call `enable_discovery()` and mark methods with the `ICanBoogie\Event\Listener` attribute. The
+attribute is provided by [icanboogie/event][] (`event/lib/Event/Listener.php`), and found using
 [olvlvl/composer-attribute-collector][], which must be set up in your project.
 
 ```php
@@ -170,13 +170,35 @@ Being listed doesn't mean being called, see below.
 
 
 
+## Server-Timing
+
+Installing the package registers `EventServerTimingProvider` with the `server_timing_providers`
+option of the application. Once the application calls `enable_server_timing()` on its
+`AppConfigBuilder`, the response gets an `event` metric:
+
+```
+Server-Timing: event;dur=4.2;desc="9 used, 12 unused, 31 calls"
+```
+
+- `dur` is the time spent in listeners, in milliseconds. A listener that emits an event is counted once.
+- **used** is the number of event types with at least one listener call, **unused** the number of
+  event types emitted with no listener, and **calls** the number of listener calls. A high _unused_
+  count points at events emitted for nothing.
+
+The header exposes internals to every client, enable it for development and staging only. To drop
+the metric, call `remove_server_timing_provider(EventServerTimingProvider::class)` in the `app`
+config of the application.
+
+
+
 ## Troubleshooting: my listener is not called
 
-A unit test of the listener proves nothing about its registration. Run `events` and compare the listed type
-with `$event->qualified_type` of the emitted event: for an event with a sender, the listener must be attached to
-the sender's class, a parent class, or an interface it implements. `$app->events->get_hooks($event->qualified_type)`
-shows what actually matches, and `EventProfiler::iter_unused()` lists the types emitted with no hook. For a
-service listener, also check that the service is public.
+A unit test of the listener proves nothing about its registration. Run `events` and compare the
+listed type with `$event->qualified_type` of the emitted event: for an event with a sender, the
+listener must be attached to the sender's class, a parent class, or an interface it implements.
+`$app->events->get_hooks($event->qualified_type)` shows what actually matches, and
+`EventProfiler::iter_unused()` lists the types emitted with no hook. For a service listener, also
+check that the service is public.
 
 
 
@@ -186,7 +208,7 @@ service listener, also check that the service is public.
 
 ## Continuous Integration
 
-The project is continuously tested by [GitHub actions](https://github.com/ICanBoogie/bind-event/actions).
+The project is continuously tested by [GitHub Actions](https://github.com/ICanBoogie/bind-event/actions).
 
 [![Tests](https://github.com/ICanBoogie/bind-event/actions/workflows/test.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/bind-event/actions/workflows/test.yml)
 [![Static Analysis](https://github.com/ICanBoogie/bind-event/actions/workflows/static-analysis.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/bind-event/actions/workflows/static-analysis.yml)
