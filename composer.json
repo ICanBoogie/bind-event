@@ -26,7 +26,8 @@
     },
     "sort-packages": true,
     "allow-plugins": {
-      "icanboogie/autoconfig": true
+      "icanboogie/autoconfig": true,
+      "olvlvl/composer-attribute-collector": true
     }
   },
   "minimum-stability": "dev",
@@ -37,6 +38,7 @@
     "icanboogie/event": "^7.0"
   },
   "require-dev": {
+    "olvlvl/composer-attribute-collector": "^3.0",
     "phpstan/phpstan": "^2.3",
     "phpunit/phpunit": "^13.4"
   },
@@ -48,7 +50,10 @@
   "autoload-dev": {
     "psr-4": {
       "Test\\ICanBoogie\\Binding\\Event\\": "tests/src"
-    }
+    },
+    "files": [
+      "vendor/attributes.php"
+    ]
   },
   "extra": {
     "icanboogie": {
@@ -56,6 +61,11 @@
       "config-constructor": {
         "ICanBoogie\\Event\\Config": "ICanBoogie\\Event\\ConfigBuilder"
       }
+    },
+    "composer-attribute-collector": {
+      "include": [
+        "tests/src"
+      ]
     }
   }
 }

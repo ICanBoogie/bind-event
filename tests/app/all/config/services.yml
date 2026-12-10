@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Test\ICanBoogie\Binding\Event\Acme\SampleServiceDependency: ~
+  Test\ICanBoogie\Binding\Event\Acme\SampleServiceListener: ~

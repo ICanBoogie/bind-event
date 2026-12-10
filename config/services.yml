@@ -10,6 +10,10 @@ services:
 
   ICanBoogie\EventCollection:
     public: true
+    factory: [ ICanBoogie\Binding\Event\ServiceFactory, event_collection ]
+    arguments:
+    - '@ICanBoogie\Event\Config'
+    - !tagged_locator { tag: event.listener }
 
   # The provider is resolved from the container by `Application`, it must be public.
   ICanBoogie\Binding\Event\EventServerTimingProvider:

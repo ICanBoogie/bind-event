@@ -9,6 +9,7 @@
 ### New features
 
 - Added `EventServerTimingProvider`, registered by the package through its `app` config fragment, which adds the `event` metric to the `Server-Timing` header when the feature is enabled by `icanboogie/icanboogie`.
+- Added `ListenerCompilerPass` (registered via `config/container.php`) and `ServiceFactory::event_collection()`, tagging `#[Listener]` services with `event.listener` and resolving `ListenerReference` entries from a `ServiceLocator` sub-container so listeners can remain private services.
 
 ### Deprecated Features
 

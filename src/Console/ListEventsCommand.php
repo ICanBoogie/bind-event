@@ -4,6 +4,7 @@ namespace ICanBoogie\Binding\Event\Console;
 
 use ICanBoogie\Console\CallableDisplayName;
 use ICanBoogie\Event\Config;
+use ICanBoogie\Event\ListenerReference;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\Table;
@@ -32,7 +33,9 @@ final class ListEventsCommand extends Command
             foreach ($callbacks as $callback) {
                 $rows[] = [
                     $event,
-                    CallableDisplayName::from($callback)
+                    $callback instanceof ListenerReference
+                        ? "(ref) {$callback->id}::{$callback->method}"
+                        : CallableDisplayName::from($callback),
                 ];
             }
         }
